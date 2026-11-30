@@ -1,0 +1,123 @@
+{
+  "title": "Twinkle Probe",
+  "name": "twinkle_probe",
+  "key": "C",
+  "mode": "ionian",
+  "tempo": { "min": 100, "max": 100 },
+  "seed": 2026,
+  "form_type": "song",
+  "form": ["probe_a_diff_one_chord", "probe_b_diff_with_chords", "probe_c_abs_one_chord", "probe_d_subject"],
+  "motifs": [
+    { "name": "M_diff",
+      "intervals":  [ 0,    0,    4,    0,    1,    0,    -1,   -1,   0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 1,    1,    1,    1,    1,    1,    2,    1,    1,    1,    1,    1,    1,    2 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] },
+    { "name": "M_abs",
+      "intervals":  [ 0,    0,    4,    4,    5,    5,    4,    3,    3,    2,    2,    1,    1,    0 ],
+      "rhythm":     [ 1,    1,    1,    1,    1,    1,    2,    1,    1,    1,    1,    1,    1,    2 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] }
+  ],
+  "notes": "PROBE, not a piece. D = same as A but the lead voice has entry_role subject, which the authoring guide says renders the motif literally (fugue-style): if D looks exactly like your original piano roll, that is the setting for exact replays of a played motif. One lead voice, transform_pool original only, so the piano roll shows exactly what Forma does with the tune. Expected shape of the lead (Twinkle, first two lines): up a fifth after two notes, a step up, then stepwise down to the start: steps from the first note 0 0 4 4 5 5 4 3 3 2 2 1 1 0. A = successive-step list on ONE chord (isolates how Forma reads intervals). B = same list over the half-bar chord changes (shows whether chord changes alter the tune). C = the same tune written as steps-from-start, on ONE chord (if Forma reads intervals as offsets from the first note, C is right and A is wrong). Compare each 4-bar block (four sections, 16 bars) of the lead track with your original piano roll.",
+  "sections": {
+    "probe_a_diff_one_chord": {
+      "name": "probe_a_diff_one_chord",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 4 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "melodic",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 60,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 78, "motif": "M_diff", "entry_role": "subject" }
+      ]
+    },
+
+    "probe_b_diff_with_chords": {
+      "name": "probe_b_diff_with_chords",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 1 },
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 1 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "melodic",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 60,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 78, "motif": "M_diff", "entry_role": "subject"  }
+      ]
+    },
+
+    "probe_c_abs_one_chord": {
+      "name": "probe_c_abs_one_chord",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 4 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "melodic",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 60,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 78, "motif": "M_abs" }
+      ]
+    },
+
+    "probe_d_subject": {
+      "name": "probe_d_subject",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 4 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "melodic",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 60,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 78, "motif": "M_diff", "entry_role": "subject" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "title": "Little Star Variations",
+  "name": "little_star_variations",
+  "key": "C",
+  "mode": "ionian",
+  "tempo": { "min": 100, "max": 100 },
+  "seed": 2026,
+  "form_type": "song",
+  "form": ["theme_1", "theme_b", "var_longshort", "var_snap", "var_echo", "var_jazz", "theme_2"],
+  "motifs": [
+    { "name": "M_twinkle",
+      "intervals":  [ 0,    0,    4,    0,    1,    0,    -1,   -1,   0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 1,    1,    1,    1,    1,    1,    2,    1,    1,    1,    1,    1,    1,    2 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] },
+    { "name": "M_twinkle_ls",
+      "intervals":  [ 0,    0,    4,    0,    1,    0,    -1,   -1,   0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 1.5,  0.5,  1.5,  0.5,  1.5,  0.5,  2,    1.5,  0.5,  1.5,  0.5,  1.5,  0.5,  2 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] },
+    { "name": "M_twinkle_sl",
+      "intervals":  [ 0,    0,    4,    0,    1,    0,    -1,   -1,   0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 0.5,  1.5,  0.5,  1.5,  0.5,  1.5,  2,    0.5,  1.5,  0.5,  1.5,  0.5,  1.5,  2 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] },
+    { "name": "M_twinkle_echo",
+      "intervals":  [ 0,    0,    4,    0,    1,    0,    -1,   -1,   0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 0.5,  0.5,  0.5,  0.5,  0.5,  0.5,  5,    0.5,  0.5,  0.5,  0.5,  0.5,  0.5,  5 ],
+      "velocities": [ 0.79, 0.79, 0.60, 0.86, 0.86, 0.70, 1.00, 0.93, 0.86, 0.90, 0.72, 0.75, 0.78, 0.67 ],
+      "transform_pool": [ "original" ] },
+    { "name": "M_twinkle2",
+      "intervals":  [ 4,    0,    -1,   0,    -1,   0,    -1,   3,    0,    -1,   0,    -1,   0,    -1 ],
+      "rhythm":     [ 1,    1,    1,    1,    1,    1,    2,    1,    1,    1,    1,    1,    1,    2 ],
+      "velocities": [ 0.54, 0.67, 0.62, 0.73, 1.00, 0.83, 0.70, 0.54, 0.67, 0.62, 0.73, 1.00, 0.83, 0.70 ],
+      "transform_pool": [ "original" ] }
+  ],
+  "notes": "Theme and variations on Twinkle, Twinkle, Little Star (traditional / public domain), from Manuel's played motifs. Two tune lines: M_twinkle (Twinkle twinkle ... what you are) and M_twinkle2 (Up above the world ... in the sky). M_twinkle2's first interval is 4, not 0: a literal voice counts the first interval from the tonic, so 0 would start the line on C instead of G. Every motif voice has entry_role subject, which renders the motif literally; plain develop alters the tune. A literal voice ignores the chords, so the chords are written to fit the melody: theme_b chords (I IV I V, twice, half a bar each) were proposed by harmonize_motif.py and checked with no clashes. Variations of the first line are separate motifs played exactly: long-short, short-long, double-time with a held last note, plus the same tune over jazz chords. Form: theme_1 flute / theme_b flute / var_longshort nylon / var_snap strings / var_echo flute with the nylon repeating it 4 beats later (canon_offset) / var_jazz Imaj7 IVmaj7 iim7 bVIImaj7 Imaj7 / theme_2 plain return. Voice mapping: alto = Mellotron flute, soprano = Mellotron strings, tenor = plucked nylon, harmony = Hammond, bass = cello. Bass: root_only (one root per chord, held) in every section. The earlier melodic bass added a chromatic approach note (F#, C#) before every chord change, and the engine's root_fifth/walking/melodic styles take the chord's 'fifth' from the voiced chord's third note, which is wrong for the inverted voicings (Cmaj7/G, Fmaj7/A), so they landed on E and C instead of G and C. Roots are always right. Velocities are squeezed into 0.54-1.00 from his played dynamics.",
+  "sections": {
+    "theme_1": {
+      "name": "theme_1",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_only",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 76, "motif": "M_twinkle", "entry_role": "subject" }
+      ]
+    },
+
+    "theme_b": {
+      "name": "theme_b",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_only",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 76, "motif": "M_twinkle2", "entry_role": "subject" }
+      ]
+    },
+
+    "var_longshort": {
+      "name": "var_longshort",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_only",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "tenor", "behavior": "develop", "velocity": 76, "motif": "M_twinkle_ls", "entry_role": "subject" },
+        { "register": "alto", "behavior": "sparse", "velocity": 50 }
+      ]
+    },
+
+    "var_snap": {
+      "name": "var_snap",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_only",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "soprano", "behavior": "develop", "velocity": 74, "motif": "M_twinkle_sl", "entry_role": "subject" }
+      ]
+    },
+
+    "var_echo": {
+      "name": "var_echo",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_fifth",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 76, "motif": "M_twinkle_echo", "entry_role": "subject" },
+        { "register": "tenor", "behavior": "develop", "velocity": 64, "motif": "M_twinkle_echo", "entry_role": "subject", "canon_offset": 4 }
+      ]
+    },
+
+    "var_jazz": {
+      "name": "var_jazz",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "Imaj7", "bars": 1 },
+        { "chord": "IVmaj7", "bars": 1 },
+        { "chord": "iim7", "bars": 1 },
+        { "chord": "bVIImaj7", "bars": 0.5 },
+        { "chord": "Imaj7", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_only",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 28,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 74, "motif": "M_twinkle", "entry_role": "subject" },
+        { "register": "soprano", "behavior": "sparse", "velocity": 48 }
+      ]
+    },
+
+    "theme_2": {
+      "name": "theme_2",
+      "bars": 4,
+      "key": "C",
+      "mode": "ionian",
+      "harmony": [
+        { "chord": "I", "bars": 1 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "IV", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 },
+        { "chord": "V", "bars": 0.5 },
+        { "chord": "I", "bars": 0.5 }
+      ],
+      "melody": "develop",
+      "rhythm": "motif",
+      "bass_style": "root_fifth",
+      "voicing": "closed",
+      "density": "medium",
+      "arc": "none",
+      "harmony_rhythm": { "rhythm": "sustain" },
+      "harmony_velocity": 24,
+      "bass_velocity": 66,
+      "harmony_register": { "min": 54, "max": 68 },
+      "bass_register": { "min": 38, "max": 56 },
+      "voices": [
+        { "register": "alto", "behavior": "develop", "velocity": 78, "motif": "M_twinkle", "entry_role": "subject" }
+      ]
+    }
+  }
+}
