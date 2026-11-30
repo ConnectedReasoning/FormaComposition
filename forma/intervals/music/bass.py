@@ -105,22 +105,39 @@ def bass_root(chord: VoicedChord, octave_bottom: int = BASS_OCTAVE_BOTTOM,
     return _pitch_class_to_bass_note(root_pc, octave_bottom, octave_top)
 
 
+def _tone_above_root(chord: VoicedChord, semitones_in_order: tuple[int, ...],
+                     octave_bottom: int, octave_top: int) -> Optional[int]:
+    """
+    The chord tone sitting one of the given intervals above the root, placed
+    in bass register, or None if the chord has no such tone.
+
+    This looks at the pitch classes the chord really contains, measured from
+    chord.root_name, so it is correct for any inversion. (It used to read
+    midi_notes[1] / midi_notes[2], which only means "third" / "fifth" in root
+    position: for an inverted voicing such as Fmaj7/A the "fifth" came out as E.)
+    The intervals are tried in the order given, so a chord with both a perfect
+    and an altered fifth prefers the perfect one.
+    """
+    root_pc = CHROMATIC.index(chord.root_name)
+    present = {(n - root_pc) % 12 for n in chord.midi_notes}
+    for iv in semitones_in_order:
+        if iv in present:
+            return _pitch_class_to_bass_note((root_pc + iv) % 12, octave_bottom, octave_top)
+    return None
+
+
 def bass_fifth(chord: VoicedChord, octave_bottom: int = BASS_OCTAVE_BOTTOM,
                octave_top: int = BASS_OCTAVE_TOP) -> Optional[int]:
-    """Return the fifth of the chord in bass register, or None."""
-    if len(chord.midi_notes) < 3:
-        return None
-    fifth_pc = chord.midi_notes[2] % 12
-    return _pitch_class_to_bass_note(fifth_pc, octave_bottom, octave_top)
+    """Return the fifth of the chord in bass register (perfect, else diminished
+    or augmented), or None if the chord has no fifth. Inversion-safe."""
+    return _tone_above_root(chord, (7, 6, 8), octave_bottom, octave_top)
 
 
 def bass_third(chord: VoicedChord, octave_bottom: int = BASS_OCTAVE_BOTTOM,
                octave_top: int = BASS_OCTAVE_TOP) -> Optional[int]:
-    """Return the third of the chord in bass register."""
-    if len(chord.midi_notes) < 2:
-        return None
-    third_pc = chord.midi_notes[1] % 12
-    return _pitch_class_to_bass_note(third_pc, octave_bottom, octave_top)
+    """Return the third of the chord in bass register (major, else minor), or
+    None if the chord has no third (power chord, sus). Inversion-safe."""
+    return _tone_above_root(chord, (4, 3), octave_bottom, octave_top)
 
 
 def bass_chord_tones(chord: VoicedChord, octave_bottom: int = BASS_OCTAVE_BOTTOM,
