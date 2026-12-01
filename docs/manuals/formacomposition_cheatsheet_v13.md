@@ -1,6 +1,4 @@
-# Forma piece JSON: field cheat sheet (alphabetical)
-
-Source: schemas.py, harmony.py, rhythm.py, percussion.py from your d4d23526 zip. Enums were read from the live code, and ranges were spot-checked by validating test pieces.
+# Forma piece JSON
 
 Notation: `a | b` = pick one. `= x` = default. `*` = required. `int 1–127` = type and range. `[x]` = list. Unknown keys: at section level they only warn, at piece level they pass silently, and inside `voices[]`, `harmony_rhythm`, `drums` and `rhythm_pattern` they are errors. Fields are alphabetical within each table.
 
